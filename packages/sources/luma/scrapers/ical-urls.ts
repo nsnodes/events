@@ -13,6 +13,14 @@ import path from 'path';
  *   - User handles: luma.com/ns
  *   - Any other entity with an RSS/iCal subscribe button
  *
+ * Extraction tiers (first wins):
+ *   1. Pre-known calendarId (handles.json) - URL constructed directly
+ *   2. Plain HTTP fetch of luma.com/{slug} - Luma embeds the page's calendar
+ *      api_id in the static HTML (app-argument meta + pageData JSON), so no
+ *      browser is needed. Added Nov 2026 after the subscribe-button modal
+ *      path broke.
+ *   3. Playwright - click the subscribe button and read the modal (fallback)
+ *
  * Usage:
  *   import { scrapeIcalUrls, getIcalUrls } from './scrapers/ical-urls.js'
  *
@@ -29,6 +37,8 @@ const ICAL_FULL_FILE = path.join(DATA_DIR, 'cities-with-ical.json');
 
 const CONCURRENT_BROWSERS = 3;
 const RETRY_ATTEMPTS = 2;
+const HTTP_TIMEOUT_MS = 15000;
+const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36';
 
 interface Entity {
   slug: string;
@@ -99,31 +109,55 @@ export async function scrapeIcalUrls(entities: Entity[], options: ScrapeOptions 
     results.push({ ...entity, icalUrl });
   }
 
-  // Scrape entities that don't have pre-known calendar IDs
-  if (entitiesToScrape.length > 0) {
-    const browser: Browser = await chromium.launch({ headless });
+  // Try plain HTTP extraction next: Luma embeds the page's calendar api_id in
+  // the static HTML, so most entities resolve without launching a browser
+  const httpFailed: Entity[] = [];
+  for (const entity of entitiesToScrape) {
+    const icalUrl = await extractIcalUrlViaHttp(entity);
+    if (icalUrl) {
+      results.push({ ...entity, icalUrl });
+    } else {
+      httpFailed.push(entity);
+    }
+  }
 
+  // Browser fallback for entities whose page didn't yield an embedded calendar ID
+  if (httpFailed.length > 0) {
+    let browser: Browser | null = null;
     try {
-      // Process entities in batches
-      for (let i = 0; i < entitiesToScrape.length; i += concurrency) {
-        const batch = entitiesToScrape.slice(i, i + concurrency);
-        const batchPromises = batch.map(entity => processEntity(browser, entity));
-        const batchResults = await Promise.allSettled(batchPromises);
+      browser = await chromium.launch({ headless });
+    } catch (error) {
+      // Browser unavailable - record failures and let saveIcalUrls preserve
+      // existing URLs rather than crashing the whole run
+      const reason = error instanceof Error ? error.message : String(error);
+      console.warn(`⚠️  Playwright fallback unavailable (${reason}) for: ${httpFailed.map(e => e.slug).join(', ')}`);
+    }
 
-        batchResults.forEach((result, idx) => {
-          if (result.status === 'fulfilled') {
-            results.push(result.value);
-          } else {
-            results.push({
-              ...batch[idx],
-              icalUrl: null,
-              error: result.reason.message
-            });
-          }
-        });
+    if (browser) {
+      try {
+        // Process entities in batches
+        for (let i = 0; i < httpFailed.length; i += concurrency) {
+          const batch = httpFailed.slice(i, i + concurrency);
+          const batchPromises = batch.map(entity => processEntity(browser as Browser, entity));
+          const batchResults = await Promise.allSettled(batchPromises);
+
+          batchResults.forEach((result, idx) => {
+            if (result.status === 'fulfilled') {
+              results.push(result.value);
+            } else {
+              results.push({
+                ...batch[idx],
+                icalUrl: null,
+                error: result.reason.message
+              });
+            }
+          });
+        }
+      } finally {
+        await browser.close();
       }
-    } finally {
-      await browser.close();
+    } else {
+      httpFailed.forEach(entity => results.push({ ...entity, icalUrl: null }));
     }
   }
 
@@ -136,6 +170,48 @@ export async function scrapeIcalUrls(entities: Entity[], options: ScrapeOptions 
   };
 
   return output;
+}
+
+/**
+ * Extract the calendar API id from a Luma page's static HTML
+ * Luma embeds the page's own calendar id twice: as an app-argument meta
+ * (luma://calendar/cal-...) and in the serialized pageData JSON
+ * ("api_id":"cal-..."). Tag ids are "tag-"-prefixed, so they never match.
+ * @private
+ */
+function extractCalendarIdFromHtml(html: string): string | null {
+  const appArgument = html.match(/luma:\/\/calendar\/(cal-[A-Za-z0-9_-]+)/);
+  if (appArgument) return appArgument[1];
+
+  const apiId = html.match(/"api_id":"(cal-[A-Za-z0-9_-]+)"/);
+  return apiId ? apiId[1] : null;
+}
+
+/**
+ * Fetch luma.com/{slug} over plain HTTP and derive the iCal URL from the
+ * embedded calendar id - no browser needed
+ * @private
+ */
+async function extractIcalUrlViaHttp(entity: Entity, attempt: number = 1): Promise<string | null> {
+  try {
+    const response = await fetch(`https://luma.com/${entity.slug}`, {
+      headers: { 'user-agent': USER_AGENT },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(HTTP_TIMEOUT_MS)
+    });
+    if (!response.ok) {
+      // Page gone (e.g. deleted/renamed calendar) - nothing to extract
+      return null;
+    }
+    const calendarId = extractCalendarIdFromHtml(await response.text());
+    if (!calendarId) return null;
+    return `http://api2.luma.com/ics/get?entity=calendar&id=${calendarId}`;
+  } catch {
+    if (attempt < RETRY_ATTEMPTS) {
+      return await extractIcalUrlViaHttp(entity, attempt + 1);
+    }
+    return null;
+  }
 }
 
 /**

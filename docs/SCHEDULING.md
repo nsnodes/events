@@ -38,9 +38,9 @@ GitHub Actions (public repo = unlimited minutes) with three different schedules 
 
 Three separate workflows for independent scheduling:
 
-1. `.github/workflows/luma-cities.yml` - Daily city discovery
-2. `.github/workflows/luma-ical.yml` - Weekly iCal URL updates
-3. `.github/workflows/sync-events.yml` - 10-minute event sync (all sources)
+1. `.github/workflows/daily.yml` - Daily tasks (city discovery, event syncs)
+2. `.github/workflows/weekly.yml` - Weekly tasks (iCal URL updates)
+3. `.github/workflows/sync-events.yml` - Scheduled event sync (all sources)
 
 ## Optimization Notes
 

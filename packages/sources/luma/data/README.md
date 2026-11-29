@@ -57,6 +57,17 @@ This directory contains the complete list of cities available on Luma.com.
 4. London - 45 events
 5. Amsterdam - 39 events
 
+## Handles & iCal URLs
+
+- **`handles.json`** - Tracked Luma entities (calendars and user pages). An
+  entry with a `calendarId` (e.g. `user/usr-bRtyfgATCOX4Ek3`) resolves its iCal
+  URL directly from that id, skipping page extraction entirely.
+- **`ical-urls.json`** - slug → iCal URL mapping, refreshed weekly by
+  `npm run luma:ical-urls`. Extraction reads the calendar api_id embedded in
+  each page's static HTML; Playwright is only a fallback. When an entity's
+  page disappears (e.g. `epicweb3calendar` 404s since Nov 2026 while its feed
+  still serves), the existing URL is preserved and the run logs a warning.
+
 ## Notable Slug Patterns
 
 Some cities use abbreviations:

@@ -30,8 +30,8 @@ npm run luma:events
 │ └─ Output: cities.json → Used by Tier 2                  │
 ├──────────────────────────────────────────────────────────┤
 │ Tier 2: iCal URLs (Weekly check)                         │
-│ ├─ Method: Playwright (clicks subscribe buttons)         │
-│ ├─ Speed: ~90s (72 cities, 3x concurrent)                │
+│ ├─ Method: HTTP (parses embedded calendar IDs)           │
+│ ├─ Speed: ~20s (16 handles, sequential fetches)          │
 │ ├─ Changes: Very rare (endpoint structure change)        │
 │ └─ Output: ical-urls.json → Used by Tier 3               │
 ├──────────────────────────────────────────────────────────┤
@@ -191,7 +191,7 @@ See `scrapers/README.md` for complete GitHub Actions workflow examples.
 | Tier | Method | Time | Frequency | Cost |
 |------|--------|------|-----------|------|
 | 1. Cities | Playwright | ~60s | Daily | Low |
-| 2. iCal URLs | Playwright | ~90s | Weekly | Low |
+| 2. iCal URLs | HTTP (Playwright fallback) | ~20s | Weekly | Low |
 | 3. Events | HTTP | ~15s | Every 10min | Very Low |
 
 **Monthly compute time:**
@@ -250,7 +250,7 @@ npm run luma:events
 3. Re-run affected tier and downstream tiers
 4. Update tests
 
-**Most likely to break:** Tier 2 (subscribe button location)
+**Most likely to break:** Tier 2 (embedded calendar ID markup or subscribe modal)
 **Least likely to break:** Tier 3 (iCal format is standard)
 
 ## Contributing

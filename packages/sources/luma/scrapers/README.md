@@ -15,8 +15,8 @@ Three-tier scraping system optimized for different update frequencies.
 │  └─ Detects: New cities, removed cities                     │
 │                                                              │
 │  Layer 2: iCal URLs (Run: Once + Weekly)                    │
-│  ├─ Opens each city page with Playwright                    │
-│  ├─ Clicks subscribe button, extracts iCal URL              │
+│  ├─ Fetches each page via HTTP, parses embedded calendar ID │
+│  ├─ Falls back to Playwright subscribe-button modal         │
 │  └─ Detects: Changed endpoints, new/removed cities          │
 │                                                              │
 │  Layer 3: Events (Run: Every 10 minutes)                    │
