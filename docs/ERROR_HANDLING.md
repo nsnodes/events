@@ -151,6 +151,19 @@ any of these hold after navigation:
 - The rendered page contains an error boundary marker
 - The extracted city list is empty
 
+#### Recovery and repoint (2026-11-30)
+
+The redirect target recovered: on 2026-11-30 `https://sola.day/` rendered the
+healthy discover page again (no error-boundary markers, 23 unique `/event/`
+links), while `app.sola.day` still served the 308. Because the guard rejects
+any requested-vs-final origin mismatch before the boundary and empty-list
+checks could evaluate the target, the beat stayed red for 19 consecutive days
+(Nov 12–30) with the commit step skipped and the dataset frozen at the last
+healthy state. Discovery now requests `https://sola.day/` directly
+(`DISCOVER_URL`, `packages/sources/sola/scrapers/cities.js`), so the run dies
+on the redirect check only if the apex itself starts redirecting again. All
+three anomaly checks remain active unchanged as the fallback.
+
 #### Behavior
 
 ```

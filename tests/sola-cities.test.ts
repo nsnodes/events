@@ -14,12 +14,15 @@ import {
 // links, and the daily beat committed an empty dataset over a month-long
 // 21-city one. Discovery must flag these anomalies and saveCities must
 // refuse to overwrite retained data with a failed/empty result.
+// Since 2026-11-30 DISCOVER_URL is pinned to the apex https://sola.day/
+// (the redirect target had recovered), so the fixture follows it; the
+// app->apex redirect survives below as an inline historical scenario.
 
-const REQUESTED_URL = 'https://app.sola.day/'
+const REQUESTED_URL = 'https://sola.day/'
 
 const city = (slug: string) => ({
   slug,
-  url: `https://app.sola.day/event/${slug}`,
+  url: `https://sola.day/event/${slug}`,
   title: slug,
   dates: null,
   location: null,
@@ -28,7 +31,8 @@ const city = (slug: string) => ({
 
 test('detectDiscoveryAnomaly flags a redirect away from the requested page', () => {
   const anomaly = detectDiscoveryAnomaly({
-    requestedUrl: REQUESTED_URL,
+    // Historical 2026-11-11 observation: requested app.sola.day, landed on sola.day
+    requestedUrl: 'https://app.sola.day/',
     finalUrl: 'https://sola.day/',
     cities: [],
     pageText: 'Something went wrong!',
@@ -40,7 +44,7 @@ test('detectDiscoveryAnomaly flags a redirect away from the requested page', () 
 test('detectDiscoveryAnomaly accepts the same page after a trailing-slash redirect', () => {
   const anomaly = detectDiscoveryAnomaly({
     requestedUrl: REQUESTED_URL,
-    finalUrl: 'https://app.sola.day',
+    finalUrl: 'https://sola.day',
     cities: [city('prospera')],
     pageText: 'Popup cities',
   })

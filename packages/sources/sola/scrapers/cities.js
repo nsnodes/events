@@ -6,8 +6,11 @@ import { fileURLToPath } from 'url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, '../data');
 
-// The discover page we request; the final page URL must match it after navigation
-const DISCOVER_URL = 'https://app.sola.day/';
+// The discover page we request; the final page URL must match it after navigation.
+// Pinned to the apex 2026-11-30: app.sola.day 308s here anyway and the apex had
+// recovered (see docs/ERROR_HANDLING.md §4), so requesting the redirect target
+// directly stops the origin check from rejecting a healthy page.
+const DISCOVER_URL = 'https://sola.day/';
 
 // Markers rendered by sola.day's Next.js error boundary when the page crashes
 // (observed 2026-11-11: "Something went wrong!" on https://sola.day/)
@@ -20,7 +23,7 @@ const ERROR_BOUNDARY_MARKERS = [
 /**
  * Sola.day Popup Cities Scraper
  *
- * Purpose: Scrape popup city list from app.sola.day/popup-city
+ * Purpose: Scrape popup city list from sola.day/ (the discover page)
  * Method: Playwright
  * Frequency: Daily (to detect new cities and filter out past ones)
  *

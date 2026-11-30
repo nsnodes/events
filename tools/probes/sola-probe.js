@@ -14,7 +14,7 @@ import {
   extractMetaInfo
 } from './utils.js';
 
-const SOLA_URL = 'https://app.sola.day/';
+const SOLA_URL = 'https://sola.day/';
 const results = {
   platform: 'Sola.day',
   url: SOLA_URL,
