@@ -1,10 +1,24 @@
 {
   "success": true,
-  "timestamp": "2026-11-10T06:25:35.135Z",
-  "totalCities": 21,
-  "successful": 21,
+  "timestamp": "2026-12-01T14:55:13.153Z",
+  "totalCities": 23,
+  "successful": 23,
   "failed": 0,
   "cities": [
+    {
+      "success": true,
+      "citySlug": "mushenzhen",
+      "id": null,
+      "title": "muShenzhen",
+      "location": null,
+      "startDate": null,
+      "endDate": null,
+      "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=900,fit=scale-down/27ab556976aa1f84",
+      "website": null,
+      "description": null,
+      "timezone": null,
+      "tags": []
+    },
     {
       "success": true,
       "citySlug": "zanzalu",
@@ -294,6 +308,20 @@
       "startDate": "2023-12-16",
       "endDate": "2024-01-01",
       "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/ee3ukzbu_YV1-vZWtF",
+      "website": null,
+      "description": null,
+      "timezone": null,
+      "tags": []
+    },
+    {
+      "success": true,
+      "citySlug": "706-wiconnect",
+      "id": null,
+      "title": "706",
+      "location": null,
+      "startDate": null,
+      "endDate": null,
+      "imageUrl": "https://sola.day/images/default_avatar/avatar_1.png",
       "website": null,
       "description": null,
       "timezone": null,
