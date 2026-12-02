@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-01T14:55:13.153Z",
-  "totalCities": 23,
-  "successful": 23,
+  "timestamp": "2026-12-02T20:37:21.686Z",
+  "totalCities": 21,
+  "successful": 21,
   "failed": 0,
   "cities": [
     {
@@ -14,34 +14,6 @@
       "startDate": null,
       "endDate": null,
       "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=900,fit=scale-down/27ab556976aa1f84",
-      "website": null,
-      "description": null,
-      "timezone": null,
-      "tags": []
-    },
-    {
-      "success": true,
-      "citySlug": "zanzalu",
-      "id": null,
-      "title": "zanzalu",
-      "location": "Zanzalu 2026",
-      "startDate": "2026-07-25",
-      "endDate": "2026-08-14",
-      "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=900,fit=scale-down/0isr7f8p_IU5RoQ5vR",
-      "website": null,
-      "description": null,
-      "timezone": null,
-      "tags": []
-    },
-    {
-      "success": true,
-      "citySlug": "mushanghai",
-      "id": null,
-      "title": "mushanghai",
-      "location": "mushanghai｜科技火人节",
-      "startDate": "2026-05-10",
-      "endDate": "2026-06-06",
-      "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=900,fit=scale-down/49bb61eb30fb5c6d",
       "website": null,
       "description": null,
       "timezone": null,
