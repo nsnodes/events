@@ -1,6 +1,5 @@
 {
-  "zanzalu": "https://api.sola.day/api/v1/groups/zanzalu/calendar.ics",
-  "mushanghai": "https://api.sola.day/api/v1/groups/mushanghai/calendar.ics",
+  "mushenzhen": "https://api.sola.day/api/v1/groups/mushenzhen/calendar.ics",
   "ethchiangmai2025": "https://api.sola.day/api/v1/groups/ethchiangmai2025/calendar.ics",
   "4seas": "https://api.sola.day/api/v1/groups/4seas/calendar.ics",
   "edge-esmeralda-2026": "https://api.sola.day/api/v1/groups/edge-esmeralda-2026/calendar.ics",
@@ -19,5 +18,6 @@
   "buildermonastery": "https://api.sola.day/api/v1/groups/buildermonastery/calendar.ics",
   "aleph": "https://api.sola.day/api/v1/groups/aleph/calendar.ics",
   "edgeesmeralda": "https://api.sola.day/api/v1/groups/edgeesmeralda/calendar.ics",
-  "wamotopia": "https://api.sola.day/api/v1/groups/wamotopia/calendar.ics"
+  "wamotopia": "https://api.sola.day/api/v1/groups/wamotopia/calendar.ics",
+  "706-wiconnect": "https://api.sola.day/api/v1/groups/706-wiconnect/calendar.ics"
 }
