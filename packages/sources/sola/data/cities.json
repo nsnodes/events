@@ -1,13 +1,13 @@
 {
   "success": true,
-  "timestamp": "2026-12-07T09:22:30.164Z",
+  "timestamp": "2026-12-08T10:13:05.834Z",
   "totalCities": 21,
   "cities": [
     {
       "slug": "mushenzhen",
       "url": "https://sola.day/event/mushenzhen",
-      "title": "muShenzhen",
-      "dates": "",
+      "title": null,
+      "dates": null,
       "location": null,
       "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=900,fit=scale-down/27ab556976aa1f84"
     },
@@ -15,7 +15,7 @@
       "slug": "ethchiangmai2025",
       "url": "https://sola.day/event/ethchiangmai2025",
       "title": "ethchiangmai2025",
-      "dates": "Nov 11-Jan 03, 2027",
+      "dates": "Nov 11, 2026-Jan 03, 2027",
       "location": "ETH Chiang Mai",
       "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/cdn-cgi/imagedelivery/oUsq7wyyFRq-3eP23JhEgw/daa65b9f-8c3a-4a02-6b92-51f326c55d00/public"
     },
@@ -23,9 +23,17 @@
       "slug": "4seas",
       "url": "https://sola.day/event/4seas",
       "title": "4Seas Community",
-      "dates": "Aug 01-Jan 05, 2027",
+      "dates": "Aug 01, 2026-Jan 05, 2027",
       "location": "Zuzalu",
       "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/vtwl67b4_x3q6PJJ3r"
+    },
+    {
+      "slug": "prospera",
+      "url": "https://sola.day/event/prospera",
+      "title": "Próspera",
+      "dates": "Aug 28, 2025-Aug 27, 2028",
+      "location": "Próspera, Roatán",
+      "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/dugphxxe_C_tVHAdr-"
     },
     {
       "slug": "edge-esmeralda-2026",
@@ -52,20 +60,20 @@
       "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/89b1c7e98c65b215"
     },
     {
+      "slug": "infinitacity",
+      "url": "https://sola.day/event/infinitacity",
+      "title": "Infinita City Calendar",
+      "dates": "Jan 09-Dec 31, 2025",
+      "location": "Próspera, Roatán, Honduras",
+      "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/eo3xff8m_hoP8ZIwK_v?tr=w-624"
+    },
+    {
       "slug": "ethsafari",
       "url": "https://sola.day/event/ethsafari",
       "title": "ETH Safari",
       "dates": "Sep 07-Sep 14, 2025",
       "location": "Nairobi/Kilifi, Kenya",
       "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/pjh78xxm_iXIg4ByBI"
-    },
-    {
-      "slug": "prospera",
-      "url": "https://sola.day/event/prospera",
-      "title": "Próspera",
-      "dates": "Aug 28-Aug 27, 2028",
-      "location": "Próspera, Roatán",
-      "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/dugphxxe_C_tVHAdr-"
     },
     {
       "slug": "edge-esmeralda-2025",
@@ -76,12 +84,12 @@
       "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/2mo8u09t_y5FBV-b7y"
     },
     {
-      "slug": "infinitacity",
-      "url": "https://sola.day/event/infinitacity",
-      "title": "Infinita City Calendar",
-      "dates": "Jan 09-Dec 31, 2025",
-      "location": "Próspera, Roatán, Honduras",
-      "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/eo3xff8m_hoP8ZIwK_v?tr=w-624"
+      "slug": "zelarcity",
+      "url": "https://sola.day/event/zelarcity",
+      "title": "Zelar City",
+      "dates": "Oct 05-Nov 17, 2024",
+      "location": "Berlin",
+      "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/r53pzf3a_lDogNxTeW"
     },
     {
       "slug": "auraverse",
@@ -100,22 +108,6 @@
       "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/lr41pfh8_FP7pwjaoe?tr=w-624"
     },
     {
-      "slug": "ftccnx",
-      "url": "https://sola.day/event/ftccnx",
-      "title": "FtC Builders Residency Chiangmai",
-      "dates": "Oct 07-Oct 31, 2024",
-      "location": "Chiangmai",
-      "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/nf8bcfdy_Y2uRVqXKo"
-    },
-    {
-      "slug": "zelarcity",
-      "url": "https://sola.day/event/zelarcity",
-      "title": "Zelar City",
-      "dates": "Oct 05-Nov 17, 2024",
-      "location": "Berlin",
-      "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/r53pzf3a_lDogNxTeW"
-    },
-    {
       "slug": "woochiangmai",
       "url": "https://sola.day/event/woochiangmai",
       "title": "ShanhaiWoo · Chiangmai 山海坞·清迈",
@@ -124,12 +116,12 @@
       "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/te1oj5mn_DIUAoBlmq?tr=w-624"
     },
     {
-      "slug": "sopsymposium",
-      "url": "https://sola.day/event/sopsymposium",
-      "title": "Protocol Symposium",
-      "dates": "Sep 17-Sep 28, 2024",
-      "location": "Online",
-      "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/icpdinri_nsuB2RYl1"
+      "slug": "ftccnx",
+      "url": "https://sola.day/event/ftccnx",
+      "title": "FtC Builders Residency Chiangmai",
+      "dates": "Oct 07-Oct 31, 2024",
+      "location": "Chiangmai",
+      "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/nf8bcfdy_Y2uRVqXKo"
     },
     {
       "slug": "buildermonastery",
@@ -138,6 +130,14 @@
       "dates": "Sep 16-Oct 07, 2024",
       "location": "Ericeira, Portugal",
       "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/8gubx5kc__DyD1B55v?tr=w-624"
+    },
+    {
+      "slug": "sopsymposium",
+      "url": "https://sola.day/event/sopsymposium",
+      "title": "Protocol Symposium",
+      "dates": "Sep 17-Sep 28, 2024",
+      "location": "Online",
+      "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/icpdinri_nsuB2RYl1"
     },
     {
       "slug": "aleph",
@@ -159,7 +159,7 @@
       "slug": "wamotopia",
       "url": "https://sola.day/event/wamotopia",
       "title": "WAMOTOPIA",
-      "dates": "Dec 16-Jan 01, 2024",
+      "dates": "Dec 16, 2023-Jan 01, 2024",
       "location": "Chiangmai",
       "imageUrl": "https://datastore.sola.day/cdn-cgi/image/format=auto,quality=85,width=454,height=296,fit=cover/ee3ukzbu_YV1-vZWtF"
     },
