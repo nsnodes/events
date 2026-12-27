@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-20T04:42:05.493Z",
+  "timestamp": "2026-12-27T05:25:16.270Z",
   "totalEntities": 16,
-  "withIcalUrl": 15,
-  "withoutIcalUrl": 1,
+  "withIcalUrl": 14,
+  "withoutIcalUrl": 2,
   "entities": [
     {
       "handle": "liberland",
@@ -44,14 +44,6 @@
       "type": "calendar",
       "name": "Ipê City",
       "icalUrl": "http://api2.luma.com/ics/get?entity=calendar&id=cal-sKJ3W7xKmrTC9BR"
-    },
-    {
-      "handle": "InfinitaCity",
-      "slug": "InfinitaCity",
-      "url": "https://luma.com/InfinitaCity",
-      "type": "calendar",
-      "name": "Infinite Games",
-      "icalUrl": "http://api2.luma.com/ics/get?entity=calendar&id=cal-MMDkW17uzfTQotd"
     },
     {
       "handle": "4seas",
@@ -124,6 +116,14 @@
       "type": "calendar",
       "name": "the mu",
       "icalUrl": "http://api2.luma.com/ics/get?entity=calendar&id=cal-fMu65ALHgQ3FJGe"
+    },
+    {
+      "handle": "InfinitaCity",
+      "slug": "InfinitaCity",
+      "url": "https://luma.com/InfinitaCity",
+      "type": "calendar",
+      "name": "Infinite Games",
+      "icalUrl": null
     },
     {
       "handle": "epicweb3calendar",

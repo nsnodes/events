@@ -4,7 +4,6 @@
   "Prospera-events": "http://api2.luma.com/ics/get?entity=calendar&id=cal-NhvyJaSITZmvThz",
   "zuzalucity": "http://api2.luma.com/ics/get?entity=calendar&id=cal-S7U4Fqhz1x17KTT",
   "ipecity": "http://api2.luma.com/ics/get?entity=calendar&id=cal-sKJ3W7xKmrTC9BR",
-  "InfinitaCity": "http://api2.luma.com/ics/get?entity=calendar&id=cal-MMDkW17uzfTQotd",
   "4seas": "http://api2.luma.com/ics/get?entity=calendar&id=cal-qbuRX6xsEwmYRH3",
   "build_republic": "http://api2.luma.com/ics/get?entity=calendar&id=cal-tCJv5PEEXc5jw3F",
   "logosevents": "http://api2.luma.com/ics/get?entity=calendar&id=cal-S3pdMJmDQDY9aT4",
@@ -14,5 +13,6 @@
   "jamesofarc": "http://api2.luma.com/ics/get?entity=calendar&id=cal-qOFUsx1o0TT2iQk",
   "commonsmovement": "http://api2.luma.com/ics/get?entity=calendar&id=cal-Cjqd7Wzn7UJX9B5",
   "themu": "http://api2.luma.com/ics/get?entity=calendar&id=cal-fMu65ALHgQ3FJGe",
+  "InfinitaCity": "http://api2.luma.com/ics/get?entity=calendar&id=cal-MMDkW17uzfTQotd",
   "epicweb3calendar": "http://api2.luma.com/ics/get?entity=calendar&id=cal-v7Zqk62aCqmu3nH"
 }
